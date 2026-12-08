@@ -1233,29 +1233,81 @@
     ],
     "Seminars and technical training": [
       {
+        "t": "Let's Interact with Processes: A Way Out from Scratch to Product Delivery",
+        "o": "RSGCRL (NCGSA)",
+        "d": "Sep 2022",
+        "x": [
+          [
+            "Certificate",
+            "assets/certs/rsgcrl_2022-09-22_processes_to_product.jpg"
+          ]
+        ]
+      },
+      {
         "t": "Satellite-Based Indices/Models to Monitor Surface Water Reservoirs",
         "o": "RSGCRL (NCGSA)",
-        "d": "Sep 2022"
+        "d": "Sep 2022",
+        "x": [
+          [
+            "Certificate",
+            "assets/certs/rsgcrl_2022-09-15_surface_water.jpg"
+          ]
+        ]
+      },
+      {
+        "t": "Mapping Archaeological Heritage in South Asia (MAHSA)",
+        "o": "RSGCRL (NCGSA)",
+        "d": "Sep 2022",
+        "x": [
+          [
+            "Certificate",
+            "assets/certs/rsgcrl_2022-09-08_mahsa.jpg"
+          ]
+        ]
       },
       {
         "t": "Applications of Satellite Remote Sensing in Monitoring Aerosols, Enhanced Vegetation Index and Atmospheric Dynamics",
         "o": "RSGCRL (NCGSA)",
-        "d": "Sep 2022"
+        "d": "Sep 2022",
+        "x": [
+          [
+            "Certificate",
+            "assets/certs/rsgcrl_2022-09-05_aerosols_evi.jpg"
+          ]
+        ]
       },
       {
         "t": "Use of Wavelet Transformation in Analysing Essential Climatic Variables",
         "o": "RSGCRL (NCGSA)",
-        "d": "Aug 2022"
+        "d": "Aug 2022",
+        "x": [
+          [
+            "Certificate",
+            "assets/certs/rsgcrl_2022-08-26_wavelet.jpg"
+          ]
+        ]
       },
       {
         "t": "Aerosol Pollution Identification using the MAIAC Algorithm over Pakistan",
         "o": "RSGCRL (NCGSA)",
-        "d": "Aug 2022"
+        "d": "Aug 2022",
+        "x": [
+          [
+            "Certificate",
+            "assets/certs/rsgcrl_2022-08-23_maiac_aerosol.jpg"
+          ]
+        ]
       },
       {
         "t": "Basic Training on Satellite Remote Sensing and Image Processing Techniques",
         "o": "RSGCRL (NCGSA)",
-        "d": "Jan 2022"
+        "d": "Jan 2022",
+        "x": [
+          [
+            "Certificate",
+            "assets/certs/rsgcrl_2022-01_basic_training.jpg"
+          ]
+        ]
       }
     ],
     "Digital courses": [
