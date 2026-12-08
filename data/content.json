@@ -632,6 +632,67 @@
       ]
     },
     {
+      "slug": "arable-land-detection",
+      "title": "Finding arable land from greenness history",
+      "place": "Western Kenya · 2026",
+      "summary": "Land that was cropped before but is bare now, mapped from 18 months of Sentinel-2 greenness history with a few simple rules.",
+      "tags": [
+        "Sentinel-2",
+        "NDVI",
+        "Google Earth Engine",
+        "Land cover",
+        "Python"
+      ],
+      "metrics": [
+        [
+          "722,992 acres",
+          "mapped in one run of 99 grid cells"
+        ],
+        [
+          "12,955 acres",
+          "of arable land found: cropped before, bare now"
+        ],
+        [
+          "0 pixels",
+          "difference from the original notebooks on the same inputs"
+        ],
+        [
+          "4.3 min",
+          "to process the whole area on 15 cores, under 3 GB of memory"
+        ]
+      ],
+      "problem": "Before new farming is planned, someone has to know which land was farmed in the past and stands empty now. One satellite image cannot answer that: bare soil looks the same whether it was ever cropped or not, and trees look like crops while both are green. The first version of this work lived in notebooks that had to be run cell by cell for every area.",
+      "data": [
+        "Every Sentinel-2 image over the history period (January 2025 to July 2026 on the test area), with clouds and cloud shadows removed",
+        "For each 10 m pixel: the highest, the lowest and the spread of NDVI (a greenness index) over that history, plus NDVI on one recent date",
+        "Built-up land and water masked with ESA WorldCover; the statistics are computed inside Google Earth Engine, so only four bands per grid cell are downloaded"
+      ],
+      "method": [
+        "Never green (highest NDVI at or below 0.7) is non-agricultural land",
+        "Green all the time (lowest NDVI above 0.3), or green and stable (spread below 0.10), is trees or forest",
+        "Green in the past and bare now (current NDVI below 0.275) is arable land, the target; green in the past and green now is active farm land",
+        "Three sieve passes remove specks smaller than 9, 12 and 15 pixels while protecting the target class, then the raster becomes polygons clipped to the area, with the area of each class in acres",
+        "The notebooks were rewritten as a Python package with resumable steps and two download routes, direct tiles or batch export to cloud storage, that give identical rasters",
+        "The notebook code was kept as the judge: every step of the package is compared with the notebook result in automated tests"
+      ],
+      "results": [
+        "722,992 acres mapped: 12,955 acres of arable land (1.8%), 301,301 of active farm land, 379,501 of trees and forest and 29,235 non-agricultural",
+        "Same inputs: on a 2,033-acre test area, 167,058 pixels in 4 bands are identical to the rasters of the old workflow; only 0 to 10 masked pixels per grid cell differ, all on the area boundary",
+        "Same processing: on the same inputs the package and the notebook code differ in 0 pixels and 0 m² of polygons, and the full-size run gives the same 127,168 polygons and the same total area",
+        "Full-size processing takes 4.3 minutes on 15 cores. The notebook run took 14.3 minutes on 4 cores and included cloud storage transfers, so the two are not a like-for-like comparison",
+        "Direct download was 3 to 6 times faster than batch export on the small test: 17 s against 54 s for one grid cell, 11.5 s against 68 s for four",
+        "Limits: the thresholds are set by hand and there is no field survey to score the map against, and the current image is not cloud-masked, so a cloudy date gives wrong results"
+      ],
+      "lesson": "A rewrite is only safe when the old code stays as the judge: nothing was called done until it matched the notebook result pixel for pixel.",
+      "repo": "https://github.com/dawood-labs/arrable-land-detection",
+      "images": [
+        "assets/img/arable-land-detection/hero_class_map.jpg",
+        "assets/img/arable-land-detection/inputs_to_classes.jpg",
+        "assets/img/arable-land-detection/old_vs_new.jpg",
+        "assets/img/arable-land-detection/speed.jpg"
+      ]
+    },
+    {
       "slug": "realtime-webgis-dashboard",
       "title": "Real-time WebGIS progress dashboard",
       "place": "NESPAK · Lahore · 2024-2025",
@@ -965,6 +1026,11 @@
       "name": "harvest-polygon-tools",
       "group": "Fields and geometry",
       "text": "Two resumable Python tools that replace an ArcMap Model Builder workflow for harvest reports."
+    },
+    {
+      "name": "arrable-land-detection",
+      "group": "Crop mapping",
+      "text": "Arable land from Sentinel-2 greenness history: Earth Engine acquisition by two routes, rules, sieve, polygons with acres."
     }
   ],
   "skills": {
@@ -1038,6 +1104,10 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12",
+      "text": "Arable land detection rebuilt as a Python package: pixel for pixel the same as the original notebooks, 722,992 acres processed in 4.3 minutes."
+    },
     {
       "date": "2026-11",
       "text": "Sugarcane harvest monitoring from radar alone: 96.2% agreement with the delivered optical reports on 100,792 acres of cane, 99.0% with an optical backup."
