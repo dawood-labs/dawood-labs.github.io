@@ -574,12 +574,13 @@
     },
     {
       "slug": "arcmap-model-to-python-tools",
-      "title": "From ArcMap Model Builder to two Python tools",
+      "title": "From ArcMap Model Builder to three Python tools",
       "place": "Kenya · 2026",
-      "summary": "Two Python tools replace the ArcMap Model Builder workflow that analysts ran by hand for every harvest report, with the same output and a much shorter run.",
+      "summary": "Three Python tools replace the ArcMap Model Builder workflow and the hand-made statistics workbook that analysts prepared for every harvest report, with the same output and a much shorter run.",
       "tags": [
         "Python",
         "Raster to polygon",
+        "Excel reporting",
         "Resumable",
         "Testing",
         "ArcMap"
@@ -591,27 +592,30 @@
         ],
         [
           "41",
-          "ArcMap Model Builder tool boxes replaced by 2 tools"
+          "ArcMap Model Builder tool boxes replaced by 3 tools"
         ],
         [
           "1 of 28,246",
           "polygons differs, by 0.007 acre"
         ],
         [
-          "79",
+          "155",
           "automated tests"
         ]
       ],
-      "problem": "Two ArcMap Model Builder models, 41 tool boxes in total, were run by hand for every harvest report. The work was slow, tied to one program and hard to repeat.",
+      "problem": "Two ArcMap Model Builder models, 41 tool boxes in total, were run by hand for every harvest report, and the statistics workbook for the client was then made by hand. The work was slow, tied to one program and hard to repeat.",
       "data": [
         "A classified raster (cane or not cane) and a field layer",
         "Test area: a sugarcane area in western Kenya, a raster of 6,775 x 6,835 cells at 10 m and a field layer of 44,921 polygons (40,345 acres)",
-        "A real final file of the old workflow, used to check Tool 2"
+        "A real final file of the old workflow, used to check Tool 2",
+        "One real season of six harvest reports (24,093 acres of crop, up to 579,211 crop polygons in a report), used to check Tool 3"
       ],
       "method": [
         "The first model: majority filter, reclassify, raster to polygon, intersect, dissolve, project, area and sliver removal. The second: clip, erase, select by location, merge and dissolve",
         "Tool 1 (pre-processing) turns the classified raster and the field layer into remaining-cane polygons with acres",
         "Tool 2 (post-processing) turns analyst-checked polygons and the field layer into a final layer with Remaining cane and Harvested, and checks that the two classes add up to the field layer area",
+        "Tool 3 (statistics workbook) turns the boundary units, the harvest report and the workbook of the report before into an Excel workbook: a dashboard, a table per unit with the area harvested in each period, and a pivot table. Earlier reports are never recomputed",
+        "Tool 3 accepts both kinds of report: one that covers the whole crop again, and one that covers only the cane left standing in the report before. It tells them apart from the area of the report and asks the analyst to confirm",
         "The tools read the machine's cores and free memory and plan processes x threads and tile size. Work is done in tiles and each tile is saved, so an interrupted run continues",
         "Changing only a late setting (sliver size, projection, output name) reruns only the last step, in 1-2 s. A question-and-answer mode is there for analysts on Windows"
       ],
@@ -619,13 +623,15 @@
         "Tool 1 gives 28,246 polygons, the same as the existing step-by-step script. Exactly 1 polygon differs, by 0.007 acre, because of a raster-edge rule of the majority filter",
         "Tool 2 reproduces a real final file of the old workflow: 36,088.453 against 36,088.452 acres, shapes equal to about 0.01 acre. Remaining plus harvested equals the field layer area (40,345.122 acres)",
         "Speed: the step-by-step script took 192.6 s. Tool 1 takes about 6 s on a 16-core server and 13.8 s on a 12-core laptop with under 3 GB of free memory. Tool 2 takes 31.4 s on that laptop (about 15 s on the server)",
-        "79 automated tests, and a brute-force reference checks that every tile layout gives the same polygons and acres",
-        "Limit: results are checked on one test area, and the one differing polygon comes from an edge rule of the old majority filter that the tools do not copy exactly"
+        "Tool 3 on a real season of six reports: 4 to 25 s per report on the 16-core server, and in all six the table total equals the report total (difference 0.0000 %). A test builds one season from both kinds of report and gets the same table",
+        "155 automated tests over the three tools, and a brute-force reference checks that every tile layout gives the same polygons and acres",
+        "Limit: Tools 1 and 2 are checked on one test area and Tool 3 on one real season and one more pair of real reports. The one differing polygon comes from an edge rule of the old majority filter that the tools do not copy exactly"
       ],
-      "lesson": "Tile seams left extra vertices on straight edges, so shapes were equal but the projected area changed by about one part in a million depending on the machine. A single odd run showed it, and it is now fixed and tested.",
+      "lesson": "Tile seams left extra vertices on straight edges, so shapes were equal but the projected area changed by about one part in a million depending on the machine. A single odd run showed it, and it is now fixed and tested. A second one came from a colleague's run: a report made only on the cane still standing gave a negative harvest, because the tool assumed every report covers the whole crop. An assumption about the input has to be checked by the tool, not trusted.",
       "repo": "https://github.com/dawood-labs/harvest-polygon-tools",
       "images": [
         "assets/img/arcmap-model-to-python-tools/workflow_before_after.jpg",
+        "assets/img/arcmap-model-to-python-tools/season_workbook.jpg",
         "assets/img/arcmap-model-to-python-tools/speed.jpg",
         "assets/img/arcmap-model-to-python-tools/raster_to_polygons.jpg",
         "assets/img/arcmap-model-to-python-tools/same_result.jpg"
@@ -1109,12 +1115,12 @@
       "text": "Arable land detection rebuilt as a Python package: pixel for pixel the same as the original notebooks, 722,992 acres processed in 4.3 minutes."
     },
     {
-      "date": "2026-11",
-      "text": "Sugarcane harvest monitoring from radar alone: 96.2% agreement with the delivered optical reports on 100,792 acres of cane, 99.0% with an optical backup."
+      "date": "2026-12",
+      "text": "Three Python tools replace an ArcMap Model Builder workflow and a hand-made statistics workbook: same output, 192.6 s down to about 6 s on a 16-core server, 155 automated tests."
     },
     {
       "date": "2026-11",
-      "text": "Two Python tools replace an ArcMap Model Builder workflow: same output, 192.6 s down to about 6 s on a 16-core server."
+      "text": "Sugarcane harvest monitoring from radar alone: 96.2% agreement with the delivered optical reports on 100,792 acres of cane, 99.0% with an optical backup."
     },
     {
       "date": "2026-11",
