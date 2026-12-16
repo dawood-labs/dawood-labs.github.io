@@ -335,20 +335,30 @@
         [
           "100,792 acres",
           "of cane scored in Sakhon Nakhon province"
+        ],
+        [
+          "796,545 acres",
+          "of cane mapped from radar alone for the 2026/27 season (Phetchabun)"
+        ],
+        [
+          "40,669 to 16,222 acres",
+          "harvested, raw detector to final after the sieve and small-patch rule"
         ]
       ],
       "problem": "Harvest reports for sugarcane are made from one cloud-free Sentinel-2 image per report date, hand-drawn samples and a Random Forest. Clouds block this method: one report had 8,325 acres hidden by cloud, and another had 65,172 acres unusable because of an image problem.",
       "data": [
         "Sentinel-1 GRD VV and VH radar, with each orbit track kept separate because tracks have different viewing angles",
         "Sakhon Nakhon province: main tracks revisit every 6 and 12 days, and 81% of the cane is seen by 2 tracks, 19% by 3",
-        "Delivered optical harvest reports of the 2025-26 season as the reference, and a cane mask so that only cane pixels are processed"
+        "Delivered optical harvest reports of the 2025-26 season as the reference, and a cane mask so that only cane pixels are processed",
+        "2026/27 season, Phetchabun: 41 Sentinel-1 passes from 1 Oct to 13 Dec 2026 from 4 viewing geometries; optical was not usable for the latest cuts (the newest image showed only 8.7% of the cane clear)"
       ],
       "method": [
         "When cane is cut the tall canopy disappears and the radar VH signal falls by about 4 dB, so the idea is to detect that drop",
         "5 x 5 smoothing inside the mask, then 64 date-free features per pixel (28 level and 36 rate or texture features)",
         "LightGBM classifier with the rule that once harvested stays harvested across report dates",
         "Optical backup: a small optical model taught by the radar-sure pixels, used only where radar is unsure and a clear image exists",
-        "Scored on blocks of at least 0.5 acre that are one class in the reference, with one report date held out at a time and 3 km checkerboard test blocks"
+        "Scored on blocks of at least 0.5 acre that are one class in the reference, with one report date held out at a time and 3 km checkerboard test blocks",
+        "2026/27 season: each pixel's VH is compared with its own earlier passes per viewing geometry, then cleaned in steps: a sieve (groups under 0.5 acre take their surroundings' class), then a small-patch rule: patches under 2 acres stay harvested only if VV also falls at the same pass, with limits taken from large confirmed cuts"
       ],
       "results": [
         "Sakhon Nakhon, 100,792 acres of cane, model trained on 7 report dates",
@@ -356,15 +366,17 @@
         "Radar + optical backup: about 99.0% agreement and a difference area of 2,387 acres",
         "One report date in detail (13 Jan): the reference has 31,049 acres harvested and 69,743 standing, radar alone gives 33,139 and 67,654",
         "Phetchabun province, 261,458 acres of cane, whole-area run: total difference of 11,049 acres with radar alone and 5,550 acres with the optical cross-check",
-        "Limits: about half of the missed harvest is fresh cuts that show one radar pass late, and 6-10% of cut pixels are radar-blind (bare in optical, radar stays at standing level). The reference reports are themselves optical, so agreement is not the same as ground truth"
+        "2026/27 season, Phetchabun, 796,545 acres of cane, radar alone up to the latest pass: harvested 40,669 acres (5.11%) raw, 22,892 (2.87%) after the sieve, 16,222 (2.04%) after the small-patch rule. Patches of 2 acres or more were kept untouched. A mirror test (the detector run for a rise, which is not a harvest) gives 37% as many patches under 1 acre as the drop detector, but only 1.8% for patches of 5 acres or more, so most small patches were noise",
+        "Limits: about half of the missed harvest is fresh cuts that show one radar pass late, and 6-10% of cut pixels are radar-blind (bare in optical, radar stays at standing level). The reference reports are themselves optical, so agreement is not the same as ground truth. For the 2026/27 season there is no ground truth yet: the rule limits come from large confirmed cuts, and a small field cut just before the last pass can still show as standing until the next pass"
       ],
-      "lesson": "Radar can carry the harvest map on its own, but it is one pass late on fresh cuts, so the honest design is radar first and optical only as a backup.",
+      "lesson": "Radar can carry the harvest map on its own, but it is one pass late on fresh cuts, so the honest design is radar first and optical only as a backup. Also: at 1 acre, one radar pass makes harvest-shaped dips on its own, so the second channel (VV) has to agree before a small patch counts.",
       "repo": "https://github.com/dawood-labs/sar-harvest-monitoring",
       "images": [
         "assets/img/harvest-monitoring-from-radar/hero_original_vs_radar.jpg",
         "assets/img/harvest-monitoring-from-radar/example_fields.jpg",
         "assets/img/harvest-monitoring-from-radar/accuracy.jpg",
-        "assets/img/harvest-monitoring-from-radar/radar_signal.jpg"
+        "assets/img/harvest-monitoring-from-radar/radar_signal.jpg",
+        "assets/img/harvest-monitoring-from-radar/season_cleaning_steps.jpg"
       ]
     },
     {
@@ -1110,6 +1122,10 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12",
+      "text": "Season harvest map from radar alone on 796,545 acres of cane: harvested area cleaned from 40,669 to 16,222 acres in two steps, a sieve and a small-patch rule that needs both radar channels to agree."
+    },
     {
       "date": "2026-12",
       "text": "Arable land detection rebuilt as a Python package: pixel for pixel the same as the original notebooks, 722,992 acres processed in 4.3 minutes."
