@@ -199,6 +199,77 @@
       "images": []
     },
     {
+      "slug": "standing-cane-from-old-labels",
+      "title": "Standing sugarcane today, from 11-month-old labels",
+      "place": "Kenya · 2026",
+      "summary": "A map of the sugarcane that is standing and green today, made from field labels that were almost 11 months old, using 24 months of Sentinel-2 greenness history.",
+      "tags": [
+        "Sentinel-2",
+        "NDVI",
+        "LightGBM",
+        "Time series",
+        "Sugarcane"
+      ],
+      "metrics": [
+        [
+          "730,000 acres",
+          "scanned with free 10 m optical images"
+        ],
+        [
+          "88 of 94",
+          "hand-drawn cane fields found on 1 December (74 before the fix)"
+        ],
+        [
+          "5 to 87",
+          "score out of 100 of one field that was cut 5 months earlier"
+        ],
+        [
+          "19-34 % to 3-5 %",
+          "false alarms at three other-season end dates"
+        ],
+        [
+          "62 % to 77 %",
+          "of standing green reference cane found on 1 December"
+        ],
+        [
+          "23,109",
+          "field polygons after a second, colour-based step"
+        ]
+      ],
+      "problem": "I had a sugarcane map and field labels from mid January. The question was which cane is standing on 1 December, almost 11 months later. Fields get cut and regrow in between, so the old labels cannot simply be reused.",
+      "data": [
+        "305 Sentinel-2 image dates over 3.4 years (July 2023 to December 2026), free 10 m optical imagery, cloud-masked on my side",
+        "Greenness (NDVI) in 5-day steps, 250 steps; the model looks 24 months back, which is 146 steps",
+        "The reference cane map from mid January, about 730,000 acres scanned, 722,092 training rows",
+        "148 polygons I drew by hand on the December image (94 cane, 54 not cane) as a check the model never saw"
+      ],
+      "method": [
+        "The features are counted backwards from an end date (1 step ago, 2 steps ago and so on), not by calendar date. I train with the end date at the label date and run with the end date at today",
+        "A LightGBM model on the greenness series is the wide first layer: it is allowed to over-predict, and a second step on the latest clear image (colour) cleans it. That step gives 23,109 field polygons",
+        "My first version used one end date. A field cut about 5 months earlier and green again was rejected in December (score 5 of 100). In training, a 5-month regrowth always ran through the wet months. In December it ran through the dry months, a shape the model had never seen",
+        "The fix: seven end dates spread over a year, so every season is seen, each with fields that were standing and green at that date",
+        "A longer window: 24 months instead of 18, because with 18 months, old cane looked like trees",
+        "Scored on blocks of 5 x 5 pixels after cleaning small specks, with 5 km test zones held out"
+      ],
+      "results": [
+        "Hand-drawn check on 1 December: cane polygons found went from 74 to 88 of 94 (by area 57 % to 92 %)",
+        "The checked field: score 5 to 87 of 100",
+        "False alarms at the other-season end dates fell from 19-34 % to 3-5 % of non-cane blocks",
+        "Standing green cane of the reference map found in December: 62 % to 77 %. Cane cut 2 to 6 months earlier gained most (28 to 64, 26 to 81, 48 to 92, 76 to 98)",
+        "On the label date: 92.4 % of cane blocks found and 89.3 % of non-cane blocks clean",
+        "Limits: cane not cut for 2 years looks like trees in greenness, so only about 28 % of it is found. Fields under 0.6 acre are dropped. December has no full ground truth, the check is the 148 polygons",
+        "I also tested a Sentinel-1 radar time series on two 12 x 12 km boxes. Alone it was not better (about 5 points worse at equal error), so I left it out"
+      ],
+      "lesson": "A model that is date-free in its features is not season-free in what it learned. Train it at many end dates, and keep one small hand-made check that the model never saw.",
+      "repo": "",
+      "images": [
+        "assets/img/standing-cane-from-old-labels/hero.jpg",
+        "assets/img/standing-cane-from-old-labels/curve.jpg",
+        "assets/img/standing-cane-from-old-labels/seasons.jpg",
+        "assets/img/standing-cane-from-old-labels/age.jpg"
+      ]
+    },
+    {
       "slug": "province-scale-sugarcane",
       "title": "Province and national-scale sugarcane mapping",
       "place": "Thailand and Pakistan · 2025-2026",
@@ -1122,6 +1193,10 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12",
+      "text": "Standing sugarcane mapped for today from 11-month-old labels on about 730,000 acres: training at seven end dates instead of one cut false alarms in other seasons from 19-34 % to 3-5 %."
+    },
     {
       "date": "2026-12",
       "text": "Season harvest map from radar alone on 796,545 acres of cane: harvested area cleaned from 40,669 to 16,222 acres in two steps, a sieve and a small-patch rule that needs both radar channels to agree."
